@@ -12,9 +12,11 @@ export function ColorPalette({ wedding }: ColorPaletteProps) {
         eyebrow="Guest palette"
         title="Recommended Colors"
       />
-      <p className="mx-auto mb-10 max-w-lg text-center text-sm leading-relaxed text-ink/70">
-        Kindly choose attire within this palette so the celebration photographs beautifully together.
-      </p>
+      <div className="mx-auto mb-10 max-w-lg">
+        <p className="rounded-lg bg-kashmir-blue/30 backdrop-blur-sm border border-gold/20 px-6 py-4 text-center text-sm leading-relaxed text-ink shadow-lg">
+          Please come in <span className="bg-gradient-to-r from-beautiful-navy to-kashmir-blue bg-clip-text text-marlborough-blue font-bold">shades of blue</span>. Please avoid wearing <span className="font-bold">white, off-white or anything too similar to the bride.</span>
+        </p>
+      </div>
       <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-6">
         {wedding.colors.map((color) => (
           <li key={color.hex} className="flex w-24 flex-col items-center text-center">

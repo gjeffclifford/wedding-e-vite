@@ -130,7 +130,7 @@ with the people we love.`,
     {
       time: "4:30 PM",
       title: "Photoshoot",
-      description: "We will be having a photoshoot after the ceremony.",
+      description: "Photo opportunities facilitated by our official photographers.",
     },
     {
       time: "5:30 PM",

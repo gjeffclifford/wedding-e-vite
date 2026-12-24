@@ -15,6 +15,7 @@
   --wedding-font-script: "Great Vibes", cursive;
   --wedding-light-blue: #b0b8ff;
   --wedding-kashmir: #6886ad;
+  --wedding-marlborough-blue: rgb(132 160 193);
 }
 
 @theme {
@@ -30,6 +31,7 @@
   --color-open-invitation: var(--wedding-open-invitation);
   --color-light-blue: var(--wedding-light-blue);
   --color-kashmir-blue: var(--wedding-kashmir);
+  --color-marlborough-blue: var(--wedding-marlborough-blue);
 }
 
 html {

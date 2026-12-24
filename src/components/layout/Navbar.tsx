@@ -21,7 +21,7 @@ export function Navbar({ wedding, links, activeId }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/15 bg-ivory/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-gold/15 bg-open-invitation backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3" aria-label="Invitation">
         <a
           href="#home"

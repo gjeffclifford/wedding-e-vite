@@ -142,6 +142,7 @@ export interface SEO {
 }
 
 export interface SnapShare {
+  enabled: boolean;
   hashtag: string;
 }
 

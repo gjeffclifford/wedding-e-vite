@@ -21,7 +21,7 @@ export const allyzzaKennethWedding: WeddingConfig = {
   theme: defaultWeddingTheme,
 
   hero: {
-    image: asset("wedding.png"),
+    image: asset("IMG_3964.jpeg"),
     familiesLine: "Together with their loving families & friends",
     inviteLine: "joyfully invite you to celebrate\ntheir wedding",
     openButtonLabel: "Open Invitation",
@@ -75,7 +75,7 @@ with the people we love.`,
       ],
     },
     secondarySponsors: {
-      candle: [
+      cord: [
         { name: "Ms. Jessa Mae Navarrosa" },
         { name: "Mr. Jeff Clifford Gatchalian" },
       ],
@@ -83,7 +83,7 @@ with the people we love.`,
         { name: "Ms. MA. Angelica Bernal" },
         { name: "Mr. Kurt Jacinth Sario" },
       ],
-      cord: [
+      candle: [
         { name: "Ms. April Bonghanoy" },
         { name: "Mr. Jomarie Binas" },
       ],
@@ -105,7 +105,7 @@ with the people we love.`,
   attire: {
     principalSponsors: {
       gentlemen: "Barong Tagalog",
-      ladies: "Formal Filipiniana / Long Formal Dress",
+      ladies: "Long Formal Dress",
     },
     guests: {
       gentlemen: "Short/Long Sleeved Formal Attire",
@@ -156,50 +156,88 @@ with the people we love.`,
 
   gallery: [
     {
-      src: "https://placehold.co/600x400",
+      src: asset("IMG_3941.jpeg"),
       alt: "Placeholder portrait of Allyzza and Kenneth together",
-      caption: "A quiet afternoon",
     },
     {
-      src: "https://placehold.co/600x400",
-      alt: "Placeholder portrait of Allyzza and Kenneth walking",
-      caption: "Side by side",
-    },
-    {
-      src: "https://placehold.co/600x400",
-      alt: "Placeholder portrait of Allyzza and Kenneth at dusk",
-      caption: "Golden hour",
-    },
-    {
-      src: "https://placehold.co/600x400",
+      src: asset("IMG_3972.jpeg"),
       alt: "Placeholder portrait of Allyzza and Kenneth smiling",
-      caption: "The beginning",
+    },
+    {
+      src: asset("IMG_4016.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth smiling",
+    },
+    {
+      src: asset("IMG_4026.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth together",
+    },
+    {
+      src: asset("IMG_4164.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth walking",
+    },
+    {
+      src: asset("IMG_4184.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth at dusk",
+    },
+    {
+      src: asset("IMG_4253.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth smiling",
+    },
+    {
+      src: asset("IMG_4343.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth smiling",
+    },
+    {
+      src: asset("IMG_4429.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth together",
+    },
+    {
+      src: asset("IMG_4439.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth walking",
+    },
+    {
+      src: asset("IMG_4615.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth at dusk",
+    },
+    {
+      src: asset("IMG_4647.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth smiling",
+    },
+    {
+      src: asset("IMG_4848.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth together",
+    },
+    {
+      src: asset("IMG_4869.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth walking",
+    },
+    {
+      src: asset("IMG_4874.jpeg"),
+      alt: "Placeholder portrait of Allyzza and Kenneth at dusk",
     },
   ],
 
   gifts: [
     {
-      id: "gcash",
-      name: "GCash",
-      accountName: "A. Santos (Placeholder)",
-      accountNumber: "09XX XXX XXXX",
-      qrCode: asset("qr-gcash.svg"),
-      instructions: "Demo only — not a real account.",
+      id: "gotyme",
+      name: "GoTyme",
+      accountName: "Allyzza N. Taller ",
+      accountNumber: "XXXX XXX 7334",
+      qrCode: asset("gotyme.jpg"),
     },
     {
       id: "maribank",
       name: "MariBank",
-      accountName: "K. Reyes (Placeholder)",
-      accountNumber: "XXXX XXXX XXXX",
-      qrCode: asset("qr-maribank.svg"),
-      instructions: "Demo only — not a real account.",
+      accountName: "Kenneth D. Garbe",
+      accountNumber: "XXXX XXXX 3067",
+      qrCode: asset("maribank.jpg"),
     },
   ],
 
   rsvp: {
     enabled: true,
-    allowAdditionalGuests: false,
-    maxGuests: 1,
+    allowAdditionalGuests: true,
+    maxGuests: 2,
   },
 
   social: {
@@ -208,6 +246,7 @@ with the people we love.`,
   },
 
   snapShare: {
+    enable: false,
     hashtag: "#KENtutinSiALLY",
   },
 

@@ -45,7 +45,7 @@ export function Gallery({ wedding }: GalleryProps) {
 
   return (
     <section id="gallery" className="scroll-mt-24 px-4 py-20">
-      <SectionHeading eyebrow="Moments" title="Gallery" />
+      <SectionHeading eyebrow="Moments" title="Gallery" titleShadow />
       <div className="mx-auto max-w-4xl">
         <div
           ref={scrollerRef}
@@ -62,7 +62,7 @@ export function Gallery({ wedding }: GalleryProps) {
                 alt={image.alt}
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
-                className="aspect-[3/4] w-full rounded-sm object-cover"
+                className="aspect-[3/4] w-full rounded-sm object-cover max-h-[500px]"
               />
               {image.caption ? (
                 <figcaption className="mt-3 text-center font-heading text-lg italic text-ink/70">

@@ -1,28 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --wedding-background: #ffffff;   /* Beautiful Navy */
-  --wedding-foreground: #252a57;  /* White */
-  --wedding-primary: #252a57;     /* Soft cool white */
-  --wedding-secondary: #4b6c99;   /* Kashmir Blue */
-  --wedding-accent: #84a0c1;      /* Marlborough Blue */
-  --wedding-muted: #6886ad;       /* Heather Blue */
+  --wedding-background: #ffffff;
+  --wedding-primary: #252a57;
+  --wedding-foreground: #1e5128;
+  --wedding-secondary: #4b6c99;
+  --wedding-accent: #84a0c1;
+  --wedding-green: #314d3b;
+  --wedding-open-invitation: #33608a;
+  --wedding-white: #ffffff;
 
   --wedding-font-heading: "Cormorant Garamond", serif;
   --wedding-font-body: "DM Sans", sans-serif;
   --wedding-font-script: "Great Vibes", cursive;
+  --wedding-light-blue: #b0b8ff;
+  --wedding-kashmir: #6886ad;
 }
 
 @theme {
   --font-heading: var(--wedding-font-heading);
   --font-body: var(--wedding-font-body);
   --font-script: var(--wedding-font-script);
-  --color-beautiful-navy: var(--wedding-background);
-  --color-ink: var(--wedding-foreground);
-  --color-gold: var(--wedding-foreground);
-  --color-champagne: var(--wedding-secondary);
+  --color-beautiful-navy: var(--wedding-primary);
+  --color-ink: var(--wedding-white);
+  --color-gold: var(--wedding-primary);
+  --color-champagne: var(--wedding-white);
   --color-sage: var(--wedding-accent);
-  --color-mist: var(--wedding-muted);
+  --color-mist: var(--wedding-secondary);
+  --color-open-invitation: var(--wedding-open-invitation);
+  --color-light-blue: var(--wedding-light-blue);
+  --color-kashmir-blue: var(--wedding-kashmir);
 }
 
 html {
@@ -32,7 +39,6 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--wedding-background, #f6f1e8);
   color: var(--wedding-foreground, #3a342c);
   font-family: var(--wedding-font-body, "DM Sans", sans-serif);
   -webkit-font-smoothing: antialiased;

@@ -19,9 +19,9 @@ export function ProgramTimeline({ wedding }: ProgramTimelineProps) {
               className="absolute -left-[calc(2rem+5px)] top-1.5 h-2.5 w-2.5 rounded-full bg-gold md:hidden"
               aria-hidden="true"
             />
-            <p className="text-xs uppercase tracking-[0.2em] text-gold md:pt-1 md:text-right">{event.time}</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-white md:pt-1 md:text-right">{event.time}</p>
             <div className="md:border-l md:border-gold/30 md:pl-10">
-              <h3 className="mt-1 font-heading text-2xl text-ink md:mt-0">{event.title}</h3>
+              <h3 className="mt-1 font-heading text-2xl text-ink md:mt-0 text-shadow-[2px_2px_2px_rgba(0,0,0)]">{event.title}</h3>
               {event.description ? (
                 <p className="mt-2 text-sm leading-relaxed text-ink/70">{event.description}</p>
               ) : null}

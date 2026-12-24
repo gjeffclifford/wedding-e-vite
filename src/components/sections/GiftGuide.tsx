@@ -27,13 +27,13 @@ export function GiftGuide({ wedding }: GiftGuideProps) {
             <h3 className="font-heading text-2xl text-ink">{gift.name}</h3>
             {gift.accountName ? (
               <p className="mt-3 text-sm text-ink/80">
-                <span className="block text-xs uppercase tracking-[0.16em] text-gold">Account Name</span>
+                <span className="block text-xs uppercase tracking-[0.16em] text-light-blue">Account Name</span>
                 {gift.accountName}
               </p>
             ) : null}
             {gift.accountNumber ? (
               <p className="mt-3 text-sm text-ink/80">
-                <span className="block text-xs uppercase tracking-[0.16em] text-gold">Account Number</span>
+                <span className="block text-xs uppercase tracking-[0.16em] text-light-blue">Account Number</span>
                 {gift.accountNumber}
               </p>
             ) : null}
@@ -51,7 +51,7 @@ export function GiftGuide({ wedding }: GiftGuideProps) {
                   alt={`${gift.name} QR code`}
                   className="mx-auto h-36 w-36 bg-white p-2"
                 />
-                <span className="mt-2 block text-xs uppercase tracking-[0.16em] text-gold">Tap to enlarge</span>
+                <span className="mt-2 block text-xs uppercase tracking-[0.16em] text-light-blue">Tap to enlarge</span>
               </button>
             ) : null}
           </article>

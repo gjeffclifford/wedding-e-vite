@@ -50,15 +50,16 @@ export function SnapAndShare({ wedding }: SnapAndShareProps) {
         <Button
           variant="ghost"
           onClick={() => copy(wedding.snapShare.hashtag, "hashtag")}
+          className="text-white border border-open-invitation border-2"
         >
           {copied === "hashtag" ? "Hashtag copied!" : "Copy Hashtag"}
         </Button>
-        <Button onClick={shareInvitation} className="text-beautiful-navy">
+        <Button onClick={shareInvitation} className="text-white bg-open-invitation">
           {canShare ? "Share Invitation" : copied === "link" ? "Link copied!" : "Copy Invitation Link"}
         </Button>
       </div>
       {social.length > 0 ? (
-        <ul className="mt-10 flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.2em] text-gold">
+        <ul className="mt-10 flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.2em] text-white">
           {social.map((item) => (
             <li key={item.label}>
               <a href={item.href} target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center">

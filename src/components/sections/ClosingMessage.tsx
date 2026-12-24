@@ -8,7 +8,7 @@ export function ClosingMessage({ wedding }: ClosingMessageProps) {
   const { closingMessage, couple } = wedding;
   return (
     <section className="px-6 py-24 text-center">
-      <p className="text-xs uppercase tracking-[0.32em] text-gold">{closingMessage.signOff}</p>
+      <p className="text-xs uppercase tracking-[0.32em] text-white">{closingMessage.signOff}</p>
       <p className="mt-6 font-script text-5xl text-ink md:text-6xl">
         {closingMessage.names ?? couple.displayName}
       </p>

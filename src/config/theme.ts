@@ -28,5 +28,6 @@ export function themeToCssVars(theme: WeddingTheme): Record<string, string> {
     "--wedding-font-heading": fonts.heading ?? defaultWeddingTheme.fonts!.heading!,
     "--wedding-font-body": fonts.body ?? defaultWeddingTheme.fonts!.body!,
     "--wedding-font-script": fonts.script ?? defaultWeddingTheme.fonts!.script!,
+    "--wedding-open-invitation": theme.colors.openInvitation ?? "#1e5128",
   };
 }

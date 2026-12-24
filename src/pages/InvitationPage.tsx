@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DocumentHead } from "../components/layout/DocumentHead";
 import { Footer } from "../components/layout/Footer";
 import { Navbar, type NavLink } from "../components/layout/Navbar";
@@ -34,23 +34,47 @@ const NAV_LINKS: NavLink[] = [
   { id: "rsvp", label: "RSVP" },
 ];
 
+const asset = "/weddings/allyzza-kenneth/IMG_3953.jpeg";
+const songAsset = "/weddings/allyzza-kenneth/Song.mp3";
+
 export function InvitationPage({ wedding }: InvitationPageProps) {
   const [invitationOpen, setInvitationOpen] = useState(false);
   const sectionIds = useMemo(() => NAV_LINKS.map((link) => link.id), []);
   const activeId = useActiveSection(invitationOpen ? sectionIds : ["home"]);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   const openInvitation = () => {
     setInvitationOpen(true);
     window.requestAnimationFrame(() => {
       document.getElementById("countdown")?.scrollIntoView({ behavior: "smooth" });
     });
+    wedding.hero.image = undefined;
+    audioRef.current?.play();
   };
 
   return (
     <ThemeRoot theme={wedding.theme}>
+      <audio ref={audioRef} src={songAsset} loop />
       <DocumentHead wedding={wedding} />
       {invitationOpen ? <Navbar wedding={wedding} links={NAV_LINKS} activeId={activeId} /> : null}
       <main>
+        {invitationOpen && (
+          <div
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundImage: `url(${asset})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundAttachment: "fixed",
+              filter: "blur(8px)",
+              zIndex: -1,
+            }}
+          />
+        )}
         <Hero wedding={wedding} invitationOpen={invitationOpen} onOpen={openInvitation} />
         {invitationOpen ? (
           <div className="animate-[fadeIn_0.6s_ease]">
@@ -66,7 +90,7 @@ export function InvitationPage({ wedding }: InvitationPageProps) {
             <Gallery wedding={wedding} />
             <RSVP wedding={wedding} />
             <GiftGuide wedding={wedding} />
-            <SnapAndShare wedding={wedding} />
+            {wedding.snapShare.enabled ? <SnapAndShare wedding={wedding} /> : null}
             <FAQ wedding={wedding} />
             <ClosingMessage wedding={wedding} />
           </div>

@@ -1,8 +1,17 @@
 import { useState, type FormEvent } from "react";
 import { submitRSVP, validateRSVP } from "../../services/rsvpService";
 import type { RSVPData, WeddingConfig } from "../../types/wedding";
-import { Button } from "../ui/Button";
 import { SectionHeading } from "../ui/SectionHeading";
+import {
+  Box,
+  Button,
+  FormControlLabel,
+  FormHelperText,
+  Radio,
+  RadioGroup,
+  TextField,
+  Typography,
+} from "@mui/material";
 
 interface RSVPProps {
   wedding: WeddingConfig;
@@ -71,101 +80,190 @@ export function RSVP({ wedding }: RSVPProps) {
 
   return (
     <section id="rsvp" className="scroll-mt-24 px-4 py-20">
-      <SectionHeading eyebrow="Kindly reply" title="RSVP" />
-      <form onSubmit={onSubmit} className="mx-auto max-w-md space-y-5" noValidate>
-        <div>
-          <label htmlFor="rsvp-name" className="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">
-            Full Name *
-          </label>
-          <input
+      <SectionHeading eyebrow="Kindly reply" title="RSVP" titleShadow />
+      <Box component="form" onSubmit={onSubmit} className="mx-auto max-w-md" noValidate>
+        <Box sx={{ mb: 3 }}>
+          <TextField
             id="rsvp-name"
             name="fullName"
+            label="Full Name"
             autoComplete="name"
             required
+            fullWidth
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="min-h-11 w-full rounded-sm border border-gold/25 bg-ivory px-3 py-2 text-ink"
+            variant="outlined"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                '& fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&:hover fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+              },
+              '& .MuiInputLabel-root': {
+                color: 'var(--color-ink)',
+              },
+              '& .MuiInputBase-input': {
+                color: 'var(--color-ink)',
+              },
+            }}
           />
-        </div>
-        <div>
-          <label htmlFor="rsvp-email" className="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">
-            Email Address *
-          </label>
-          <input
+        </Box>
+        <Box sx={{ mb: 3 }}>
+          <TextField
             id="rsvp-email"
             name="email"
+            label="Email Address"
             type="email"
             autoComplete="email"
             required
+            fullWidth
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="min-h-11 w-full rounded-sm border border-gold/25 bg-ivory px-3 py-2 text-ink"
+            variant="outlined"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                '& fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&:hover fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+              },
+              '& .MuiInputLabel-root': {
+                color: 'var(--color-ink)',
+              },
+              '& .MuiInputBase-input': {
+                color: 'var(--color-ink)',
+              },
+            }}
           />
-        </div>
-        <fieldset>
-          <legend className="mb-3 text-xs uppercase tracking-[0.18em] text-gold">Will you be attending? *</legend>
-          <div className="space-y-2">
-            <label className="flex min-h-11 items-center gap-3">
-              <input
-                type="radio"
-                name="attendance"
-                value="accepts"
-                checked={attendance === "accepts"}
-                onChange={() => setAttendance("accepts")}
-              />
-              Joyfully Accepts
-            </label>
-            <label className="flex min-h-11 items-center gap-3">
-              <input
-                type="radio"
-                name="attendance"
-                value="declines"
-                checked={attendance === "declines"}
-                onChange={() => setAttendance("declines")}
-              />
-              Regretfully Declines
-            </label>
-          </div>
-        </fieldset>
+        </Box>
+        <Box sx={{ mb: 3 }}>
+          <Typography variant="subtitle2" className="mb-3 text-xs uppercase tracking-[0.18em] text-white">
+            Will you be attending? *
+          </Typography>
+          <RadioGroup
+            name="attendance"
+            value={attendance}
+            onChange={(e) => setAttendance(e.target.value as RSVPData["attendance"])}
+          >
+            <FormControlLabel
+              value="accepts"
+              control={<Radio sx={{ color: 'white' }} />}
+              label="Joyfully Accepts"
+              sx={{ color: 'white' }}
+            />
+            <FormControlLabel
+              value="declines"
+              control={<Radio sx={{ color: 'white' }} />}
+              label="Regretfully Declines"
+              sx={{ color: 'white' }}
+            />
+          </RadioGroup>
+        </Box>
         {showGuestCount ? (
-          <div>
-            <label htmlFor="rsvp-guests" className="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">
-              Number of Guests
-            </label>
-            <input
+          <Box sx={{ mb: 3 }}>
+            <TextField
               id="rsvp-guests"
               name="numberOfGuests"
+              label="Number of Guests"
               type="number"
-              min={1}
-              max={wedding.rsvp.maxGuests}
+              fullWidth
               value={numberOfGuests}
-              onChange={(e) => setNumberOfGuests(Number(e.target.value))}
-              className="min-h-11 w-full rounded-sm border border-gold/25 bg-ivory px-3 py-2 text-ink"
+              onChange={(e) => {
+                const value = Number(e.target.value);
+                if (value >= 1 && value <= wedding.rsvp.maxGuests) {
+                  setNumberOfGuests(value);
+                }
+              }}
+              variant="outlined"
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  '& fieldset': {
+                    borderColor: 'var(--color-kashmir-blue)',
+                  },
+                  '&:hover fieldset': {
+                    borderColor: 'var(--color-kashmir-blue)',
+                  },
+                  '&.Mui-focused fieldset': {
+                    borderColor: 'var(--color-kashmir-blue)',
+                  },
+                },
+                '& .MuiInputLabel-root': {
+                  color: 'var(--color-ink)',
+                },
+                '& .MuiInputBase-input': {
+                  color: 'var(--color-ink)',
+                },
+              }}
             />
-          </div>
+          </Box>
         ) : null}
-        <div>
-          <label htmlFor="rsvp-message" className="mb-2 block text-xs uppercase tracking-[0.18em] text-gold">
-            Message
-          </label>
-          <textarea
+        <Box sx={{ mb: 3 }}>
+          <TextField
             id="rsvp-message"
             name="message"
+            label="Message"
+            multiline
             rows={3}
+            fullWidth
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full rounded-sm border border-gold/25 bg-ivory px-3 py-2 text-ink"
+            variant="outlined"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                '& fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&:hover fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'var(--color-kashmir-blue)',
+                },
+              },
+              '& .MuiInputLabel-root': {
+                color: 'var(--color-ink)',
+              },
+              '& .MuiInputBase-input': {
+                color: 'var(--color-ink)',
+              },
+            }}
           />
-        </div>
+        </Box>
         {status === "error" && feedback ? (
-          <p className="text-sm text-ink" role="alert">
+          <FormHelperText error>
             {isValidationMessage(feedback) ? feedback : "Something went wrong. Please try again."}
-          </p>
+          </FormHelperText>
         ) : null}
-        <Button type="submit" disabled={isSubmitting} className="w-full text-beautiful-navy">
+        <Button
+          type="submit"
+          variant="contained"
+          disabled={isSubmitting}
+          fullWidth
+          sx={{
+            backgroundColor: 'var(--color-kashmir-blue)',
+            color: 'var(--color-white)',
+            '&:hover': {
+              backgroundColor: 'var(--color-kashmir-blue)',
+            },
+            '&:disabled': {
+              backgroundColor: 'var(--color-muted)',
+            },
+          }}
+        >
           {isSubmitting ? "Submitting..." : "Confirm RSVP"}
         </Button>
-      </form>
+      </Box>
     </section>
   );
 }

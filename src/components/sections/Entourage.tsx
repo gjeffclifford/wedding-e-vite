@@ -9,14 +9,14 @@ function Group({ title, people, subtitle }: { title: string; people: Person[]; s
   if (people.length === 0) return null;
   return (
     <div className="text-center">
-      <h3 className="text-xs uppercase tracking-[0.24em] text-gold">{title}</h3>
-      {subtitle ? <p className="mt-1 text-sm italic text-ink/60">{subtitle}</p> : null}
+      <h3 className="text-xs uppercase tracking-[0.24em] text-white text-shadow-[2px_2px_2px_rgba(0,0,0)]">{title}</h3>
+      {subtitle ? <p className="mt-1 text-sm italic text-white/80">{subtitle}</p> : null}
       <ul className="mt-4 space-y-2">
         {people.map((person) => (
-          <li key={`${title}-${person.name}`} className="font-heading text-xl text-ink">
+          <li key={`${title}-${person.name}`} className="font-heading text-xl text-white text-shadow-[2px_2px_2px_rgba(0,0,0)]">
             {person.name}
             {person.role ? (
-              <span className="mt-0.5 block font-body text-xs tracking-[0.12em] text-ink/55">
+              <span className="mt-0.5 block font-body text-xs tracking-[0.12em] text-light-blue text-shadow-[2px_2px_2px_rgba(0,0,0)]">
                 {person.role}
               </span>
             ) : null}

@@ -11,7 +11,7 @@ function Unit({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex min-w-[4.5rem] flex-1 flex-col items-center rounded-sm bg-mist/70 px-3 py-4">
       <span className="font-heading text-3xl text-ink md:text-4xl">{value}</span>
-      <span className="mt-1 text-[0.65rem] uppercase tracking-[0.2em] text-gold">{label}</span>
+      <span className="mt-1 text-[0.65rem] uppercase tracking-[0.2em] text-light-blue">{label}</span>
     </div>
   );
 }

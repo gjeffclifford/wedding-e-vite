@@ -16,7 +16,18 @@ export function Navbar({ wedding, links, activeId }: NavbarProps) {
   const [open, setOpen] = useState(false);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const element = document.getElementById(id);
+    if (element) {
+      const isMobile = window.innerWidth < 768; // Mobile breakpoint
+      const navbarHeight = isMobile ? 120 : 0; // Only apply offset on mobile
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navbarHeight - 250;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
+      });
+    }
     setOpen(false);
   };
 

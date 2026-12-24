@@ -113,6 +113,7 @@ export interface WeddingTheme {
     secondary: string;
     accent: string;
     muted: string;
+    openInvitation?: string;
   };
   fonts?: {
     heading?: string;

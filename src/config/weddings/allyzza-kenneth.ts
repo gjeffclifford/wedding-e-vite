@@ -246,7 +246,7 @@ with the people we love.`,
   },
 
   snapShare: {
-    enable: false,
+    enabled: false,
     hashtag: "#KENtutinSiALLY",
   },
 

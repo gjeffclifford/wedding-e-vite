@@ -34,7 +34,7 @@ const NAV_LINKS: NavLink[] = [
   { id: "rsvp", label: "RSVP" },
 ];
 
-const asset = "/weddings/allyzza-kenneth/IMG_3953.jpeg";
+const asset = "/weddings/allyzza-kenneth/IMG_4026.jpeg";
 const songAsset = "/weddings/allyzza-kenneth/Song.mp3";
 
 export function InvitationPage({ wedding }: InvitationPageProps) {
@@ -69,7 +69,7 @@ export function InvitationPage({ wedding }: InvitationPageProps) {
               backgroundImage: `url(${asset})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
-              backgroundAttachment: "fixed",
+              backgroundAttachment: "scroll",
               filter: "blur(8px)",
               zIndex: -1,
             }}

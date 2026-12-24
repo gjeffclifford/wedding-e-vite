@@ -158,6 +158,7 @@ export function Gallery({ wedding }: GalleryProps) {
       {/* Mobile Image Modal */}
       <Modal
         open={modalOpen}
+        title=""
         onClose={closeModal}
       >
         {selectedImage !== null && (

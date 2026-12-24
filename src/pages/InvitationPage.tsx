@@ -70,7 +70,6 @@ export function InvitationPage({ wedding }: InvitationPageProps) {
               backgroundSize: "cover",
               backgroundPosition: "center",
               backgroundAttachment: "scroll",
-              filter: "blur(8px)",
               zIndex: -1,
             }}
           />

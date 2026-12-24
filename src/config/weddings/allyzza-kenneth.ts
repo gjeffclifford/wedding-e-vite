@@ -53,12 +53,12 @@ with the people we love.`,
 
   entourage: {
     bridesParents: [
-      { name: "Mrs. Luz N. Taller", role: "Mother of the Bride" },
-      { name: "Mr. Ruben B. Taller", role: "Father of the Bride" },
+      { name: "Mrs. Luz N. Taller", role: "Mother" },
+      { name: "Mr. Ruben B. Taller", role: "Father" },
     ],
     groomsParents: [
-      { name: "Mrs. Vilma D. Garbe", role: "Mother of the Groom" },
-      { name: "Mr. Felipe S. Garbe", role: "Father of the Groom" },
+      { name: "Mrs. Vilma D. Garbe", role: "Mother" },
+      { name: "Mr. Felipe S. Garbe", role: "Father" },
     ],
     principalSponsors: {
       ninong: [

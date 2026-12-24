@@ -53,7 +53,7 @@ export function Navbar({ wedding, links, activeId }: NavbarProps) {
 
         <button
           type="button"
-          className="min-h-11 min-w-11 text-xs uppercase tracking-[0.2em] text-gold md:hidden"
+          className="min-h-11 min-w-11 text-xs uppercase tracking-[0.2em] text-gold md:hidden text-white"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
